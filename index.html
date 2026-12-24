@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Christmas flight home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mulish:wght@400;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-label="A red paper plane flying through snow over the sea between two homes"></canvas>
+
+<div id="hud" hidden>
+  <span id="count" role="status"></span>
+  <button id="sound" aria-pressed="true">Sound on</button>
+</div>
+<p id="tip" hidden></p>
+
+<section id="start">
+  <h1 id="title"></h1>
+  <p id="line"></p>
+  <button class="main" id="fly">Take off</button>
+  <p class="how">Hold anywhere to climb. Let go to glide down. Catch every present.</p>
+  <button class="plain" id="skip">See the photos without playing</button>
+</section>
+
+<dialog id="card" aria-label="A photo for you">
+  <div id="pic"></div>
+  <div class="text"><b id="for"></b><p id="words"></p><button class="main" id="next">Keep flying</button></div>
+</dialog>
+
+<dialog id="end" aria-labelledby="endTitle">
+  <h2 id="endTitle"></h2>
+  <p id="letter"></p>
+  <p id="sign"></p>
+  <div id="album"></div>
+  <button class="main" id="again">Fly again</button>
+</dialog>
+
+<script src="gift.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
