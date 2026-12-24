@@ -16,7 +16,7 @@ A small Christmas game made as a gift. A paper plane leaves one home and crosses
 | `index.html` | The page |
 | `game.js` | The game |
 | `style.css` | The look |
-| `gift.js` | The photos, dedications and letter |
+| `gift.js` | The photos, dedications and letter, locked with a password |
 
 There is nothing to install or build. Open `index.html` in a browser.
 
@@ -24,4 +24,6 @@ There is nothing to install or build. Open `index.html` in a browser.
 
 Replace `gift.js` with the one saved by the photo page.
 
-Anyone who can open the repo or the published page can see everything in `gift.js`, including the photos.
+The photo page asks for a password and encrypts the photos, names, cities, dedications and letter (AES-256-GCM, key from PBKDF2-SHA-256 with 600,000 rounds). The game asks for the same password before it starts. Anyone can download the encrypted file and try guesses, so use a long password of random words, and never commit it here.
+
+The sample `gift.js` is not locked, so the game opens without a password until it is replaced.

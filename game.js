@@ -1,7 +1,14 @@
 {
 const $ = id => document.getElementById(id)
-const gift = {to: 'you', line: '', fromCity: '', toCity: '', letter: '', sign: '', photos: [], ...window.GIFT}
-const photos = gift.photos, total = photos.length
+const box = window.GIFT?.locked ? window.GIFT : null
+let gift, photos, total
+function load(data) {
+  gift = {to: 'you', line: '', fromCity: '', toCity: '', letter: '', sign: '', photos: [], ...data}
+  photos = gift.photos; total = photos.length
+  $('title').textContent = `For ${gift.to}`
+  $('line').textContent = gift.line || 'Merry Christmas from far away'
+}
+load(box ? {} : window.GIFT)
 const cv = $('sky'), g = cv.getContext('2d')
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const mix = (a, b, t) => a + (b - a) * t
@@ -307,7 +314,30 @@ function size() {
 }
 addEventListener('resize', size); size()
 
-$('title').textContent = `For ${gift.to}`
-$('line').textContent = gift.line || 'Merry Christmas from far away'
+/* ---------- Password: gift.js is encrypted, and only the right password decrypts it ---------- */
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0))
+// The photo page tidies the password in the same way before locking. Keep both in step.
+const tidy = p => p.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
+async function unlock(pass) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(tidy(pass)), 'PBKDF2', false, ['deriveKey'])
+  const key = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: bytes(box.salt), iterations: box.rounds}, raw, {name: 'AES-GCM', length: 256}, false, ['decrypt'])
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: bytes(box.iv)}, key, bytes(box.data))))
+}
+$('lock').hidden = !box; $('ready').hidden = !!box
+if (box) $('line').textContent = 'Type the password to open your Christmas gift'
+$('lock').onsubmit = async e => {
+  e.preventDefault()
+  if (!$('pass').value.trim()) return $('pass').focus()
+  if (!window.crypto?.subtle) { $('wrong').textContent = 'This browser cannot open the gift. Try Chrome or Safari.'; return }
+  $('unlock').disabled = true; $('unlock').textContent = 'Opening'; $('wrong').textContent = ''
+  try {
+    load(await unlock($('pass').value))
+    $('pass').value = ''; $('lock').hidden = true; $('ready').hidden = false; $('fly').focus()
+  } catch (err) {
+    $('wrong').textContent = err.name === 'OperationError' ? 'That password did not work. Check the spelling and try again.' : 'The gift could not be opened. Reload the page and try again.'
+  }
+  $('unlock').disabled = false; $('unlock').textContent = 'Open the gift'
+}
+
 requestAnimationFrame(loop)
 }

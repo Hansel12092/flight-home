@@ -20,9 +20,17 @@
 <section id="start">
   <h1 id="title"></h1>
   <p id="line"></p>
-  <button class="main" id="fly">Take off</button>
-  <p class="how">Hold anywhere to climb. Let go to glide down. Catch every present.</p>
-  <button class="plain" id="skip">See the photos without playing</button>
+  <form id="lock" hidden>
+    <label for="pass">Password</label>
+    <input id="pass" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="wrong">
+    <button class="main" id="unlock">Open the gift</button>
+    <p id="wrong" role="alert"></p>
+  </form>
+  <div id="ready">
+    <button class="main" id="fly">Take off</button>
+    <p class="how">Hold anywhere to climb. Let go to glide down. Catch every present.</p>
+    <button class="plain" id="skip">See the photos without playing</button>
+  </div>
 </section>
 
 <dialog id="card" aria-label="A photo for you">
