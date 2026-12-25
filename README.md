@@ -1,13 +1,13 @@
 # Flight home
 
-A small Christmas game made as a gift. A paper plane leaves one home and crosses the sea to another. Each present it catches opens a photo and a dedication. The sky goes from a snowy afternoon, through a night of northern lights, to Christmas morning, and the letter is waiting at the door.
+A small Christmas game made as a gift. A paper plane leaves one home and crosses the sea to another. Each present it catches opens a photo and a dedication. The sky goes from a snowy afternoon, through a night of northern lights, to Christmas morning, and all the photos are waiting at the door.
 
 ## How to play
 
 - Hold the screen, the mouse button or the space bar to climb.
 - Let go to glide down.
 - You cannot crash or lose. A present you miss comes around again.
-- After landing, the letter opens with all the photos below it.
+- After landing, all the photos are shown together, below the letter if there is one.
 
 ## What is inside
 
