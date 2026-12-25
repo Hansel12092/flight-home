@@ -7,7 +7,7 @@ A small Christmas game made as a gift. A paper plane leaves one home and crosses
 - Hold the screen, the mouse button or the space bar to climb.
 - Let go to glide down.
 - You cannot crash or lose. A present you miss comes around again.
-- After landing, read the letter and choose "See the photos" to look at them all again.
+- After landing, the letter opens with all the photos below it.
 
 ## What is inside
 

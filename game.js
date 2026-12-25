@@ -293,7 +293,6 @@ function showEnd() {
     b.textContent = 'Merry Christmas'; c.append(b, p.text || ''); f.append(picture(p, i), c)
     return f
   }))
-  $('album').hidden = true; $('look').hidden = !total
   $('end').showModal(); $('end').scrollTop = 0
 }
 function fly() {
@@ -304,10 +303,6 @@ function fly() {
   tip('Hold to climb, let go to glide'); setTimeout(() => s.got || s.misses || tip(''), 5000)
 }
 $('fly').onclick = fly
-$('look').onclick = () => {
-  $('look').hidden = true; $('album').hidden = false
-  $('album').focus({preventScroll: true}); $('album').scrollIntoView({block: 'start'})
-}
 $('again').onclick = () => $('end').close()
 $('end').onclose = fly
 
