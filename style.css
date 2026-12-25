@@ -42,7 +42,8 @@ dialog::backdrop{background:#061c2799}
 #end h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px}
 #sign{font:400 clamp(24px,3.6vw,34px)/1.2 "Yeseva One",Georgia,serif;margin:0 0 30px;overflow-wrap:anywhere}
 #letter:empty,#sign:empty{display:none}
-#album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-bottom:28px;align-items:start}
+#look{margin:0 12px 8px 0}
+#album{outline:0;scroll-margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-bottom:28px;align-items:start}
 #album figure{margin:0;background:#fff;color:var(--plum);padding:10px 10px 14px}
 #album img{display:block;width:100%;height:auto}
 #album figcaption{padding:10px 6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 19px/1.35 Kalam,cursive}
