@@ -35,6 +35,7 @@ dialog::backdrop{background:#061c2799}
 .empty{display:grid;place-items:center;text-align:center;background:var(--sun);min-height:200px;padding:20px;font-weight:700}
 #card .empty{width:min(560px,calc(100vw - 24px));min-height:280px}
 .text{padding:20px 24px 24px;max-width:640px}
+#for{display:block;margin-bottom:12px}#for:has(+ #words:not([hidden])){margin-bottom:0}
 #words,#letter{font:400 clamp(21px,2.6vw,27px)/1.4 Kalam,cursive;margin:2px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere}
 #end{width:min(860px,calc(100vw - 24px));padding:clamp(24px,5vw,52px);background:var(--red);color:#fff}
 #end .main{background:var(--sun);color:var(--plum)}#end button:focus-visible{outline-color:#fff}

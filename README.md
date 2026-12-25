@@ -26,4 +26,4 @@ Replace `gift.js` with the one saved by the photo page.
 
 The photo page asks for a password and encrypts the photos, names, cities, dedications and letter (AES-256-GCM, key from PBKDF2-SHA-256 with 600,000 rounds). The game asks for the same password before it starts. Anyone can download the encrypted file and try guesses, so use a long password of random words, and never commit it here.
 
-The sample `gift.js` is not locked, so the game opens without a password until it is replaced.
+The game also accepts an unlocked `gift.js` and then opens without a password. Do not publish one with real photos.
