@@ -5,7 +5,7 @@ let gift, photos, total
 function load(data) {
   gift = {to: 'you', line: '', fromCity: '', toCity: '', letter: '', sign: '', photos: [], ...data}
   photos = gift.photos; total = photos.length
-  $('title').textContent = `For ${gift.to}`
+  $('title').textContent = data?.to ? `Merry Christmas, ${gift.to}` : 'Merry Christmas'
   $('line').textContent = gift.line || 'Merry Christmas from far away'
 }
 load(box ? {} : window.GIFT)
@@ -247,12 +247,20 @@ function chime(n) {
 $('sound').onclick = () => { loud = !loud; $('sound').textContent = loud ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', loud) }
 
 /* ---------- Photos and letter ---------- */
+// Santa hats sit on top of the photo, so the photo itself is untouched.
+// x, y: middle of the white brim, w: hat width, all in percent of the photo; r: tilt in degrees.
+const HAT = `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 80C18 40 38 8 66 8 92 8 106 26 108 52L98 55C94 44 90 40 86 40 94 54 102 66 106 80z" fill="#d3283a"/><path d="M66 8C92 8 106 26 108 52L98 55C94 44 90 40 86 40 94 54 102 66 106 80H78C84 58 80 34 66 8z" fill="#a81c2c"/><rect x="6" y="72" width="108" height="24" rx="12" fill="#fff"/><path d="M18 90Q60 97 102 90" fill="none" stroke="#cfdde4" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="60" r="11" fill="#fff"/><path d="M98 66q6 5 12-1" fill="none" stroke="#cfdde4" stroke-width="2.5" stroke-linecap="round"/></svg>`
 function picture(p, i) {
   if (!p.src) { const d = document.createElement('div'); d.className = 'empty'; d.textContent = `Your photo ${i + 1} goes here`; return d }
   const img = new Image()
   if (p.w) { img.width = p.w; img.height = p.h }
   img.alt = `Photo ${i + 1}`; img.src = p.src
-  return img
+  const shot = document.createElement('div'); shot.className = 'shot'; shot.append(img)
+  for (const h of p.hats || []) {
+    shot.insertAdjacentHTML('beforeend', HAT)
+    Object.assign(shot.lastChild.style, {left: h.x + '%', top: h.y + '%', width: h.w + '%', transform: `translate(-50%,-84%) rotate(${+h.r || 0}deg) scaleX(${h.flip ? -1 : 1})`})
+  }
+  return shot
 }
 let opened = 0
 function open() {
@@ -261,7 +269,7 @@ function open() {
   for (let n = 0; n < 26; n++) s.sparks.push({x: W * .28, y: s.y, vx: Math.cos(n) * (60 + n * 9), vy: Math.sin(n * 1.7) * 190 - 60, life: 1, c: ['#ffcf4a', '#fff', '#e4313f'][n % 3]})
   tip(''); count(); chime(i % 3)
   $('pic').replaceChildren(picture(p, i))
-  $('for').textContent = p.for ? `For ${p.for}` : ''
+  $('for').textContent = 'Merry Christmas'
   $('words').textContent = p.text || ''; $('words').hidden = !p.text
   $('next').textContent = s.got < total ? 'Keep flying' : 'Fly home'
   opened = performance.now(); $('card').showModal(); $('card').scrollTop = 0; $('next').focus({preventScroll: true})
@@ -282,7 +290,7 @@ function showEnd() {
   $('letter').textContent = gift.letter; $('sign').textContent = gift.sign
   $('album').replaceChildren(...photos.map((p, i) => {
     const f = document.createElement('figure'), c = document.createElement('figcaption'), b = document.createElement('b')
-    b.textContent = p.for ? `For ${p.for}` : ''; c.append(b, p.text || ''); f.append(picture(p, i), c)
+    b.textContent = 'Merry Christmas'; c.append(b, p.text || ''); f.append(picture(p, i), c)
     return f
   }))
   $('album').hidden = true; $('look').hidden = !total

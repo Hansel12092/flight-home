@@ -32,6 +32,8 @@ dialog::backdrop{background:#061c2799}
 @keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
 #pic{background:var(--plum)}
 #pic img{display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:58dvh}
+.shot{position:relative;width:fit-content;max-width:100%;margin:auto;overflow:hidden}
+.shot svg{position:absolute;height:auto;transform-origin:50% 84%}
 .empty{display:grid;place-items:center;text-align:center;background:var(--sun);min-height:200px;padding:20px;font-weight:700}
 #card .empty{width:min(560px,calc(100vw - 24px));min-height:280px}
 .text{padding:20px 24px 24px;max-width:640px}
